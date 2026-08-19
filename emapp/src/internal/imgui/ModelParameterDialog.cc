@@ -5816,7 +5816,7 @@ ModelParameterDialog::layoutSoftBodyPropertyPane(nanoem_model_soft_body_t *softB
     }
     {
         ImGui::TextUnformatted(tr("nanoem.gui.model.edit.soft-body.position-solver-iterations"));
-        int value = nanoemModelSoftBodyGetVelocitySolverIterations(softBodyPtr);
+        int value = nanoemModelSoftBodyGetPositionsSolverIterations(softBodyPtr);
         if (ImGui::InputInt("##position-solver-iterations", &value)) {
             command::ScopedMutableSoftBody scoped(softBodyPtr);
             nanoemMutableModelSoftBodySetPositionsSolverIterations(scoped, value);

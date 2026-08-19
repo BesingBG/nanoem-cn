@@ -100,7 +100,7 @@ nanoemUnicodeStringFactoryFromStringMBWC(const nanoem_u8_t *string, nanoem_rsize
     if (nanoem_is_not_null(s)) {
         s->data = (wchar_t *) nanoem_calloc(capacity + 1, sizeof(*s->data), status);
         s->length = MultiByteToWideChar(codepage, 0, (const char *) string, (int) length, s->data, capacity);
-        nanoem_status_ptr_assign(status, s->length != 0 || GetLastError() != 0 ? NANOEM_STATUS_SUCCESS : NANOEM_STATUS_ERROR_DECODE_UNICODE_STRING_FAILED);
+        nanoem_status_ptr_assign(status, s->length != 0 || length == 0 || GetLastError() != 0 ? NANOEM_STATUS_SUCCESS : NANOEM_STATUS_ERROR_DECODE_UNICODE_STRING_FAILED);
     }
     return s;
 }
@@ -116,7 +116,7 @@ nanoemUnicodeStringFactoryToStringMBWC(const nanoem_unicode_string_t *string, UI
         buffer = (nanoem_u8_t *) nanoem_calloc(capacity + 1, sizeof(*buffer), status);
         if (nanoem_is_not_null(buffer)) {
             *length = WideCharToMultiByte(codepage, 0, s->data, s->length, (char *) buffer, capacity, NULL, NULL);
-            nanoem_status_ptr_assign(status, *length != 0 || GetLastError() != 0 ? NANOEM_STATUS_SUCCESS : NANOEM_STATUS_ERROR_ENCODE_UNICODE_STRING_FAILED);
+            nanoem_status_ptr_assign(status, *length != 0 || s->length == 0 || GetLastError() != 0 ? NANOEM_STATUS_SUCCESS : NANOEM_STATUS_ERROR_ENCODE_UNICODE_STRING_FAILED);
         }
         else {
             *length = 0;
