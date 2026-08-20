@@ -972,6 +972,7 @@ nanoemMutableBufferWriteCp932String(nanoem_mutable_buffer_t *buffer, const nanoe
 {
     nanoem_rsize_t length;
     nanoem_u8_t *bytes = nanoemUnicodeStringFactoryGetByteArrayEncoding(factory, value, &length, NANOEM_CODEC_TYPE_SJIS, status);
+    nanoem_crt_memset(ptr, 0, limit);
     if (!nanoem_status_ptr_has_error(status) && nanoem_is_not_null(bytes)) {
         nanoemUtilCopyString((char *) ptr, limit, (const char *) bytes, length);
         nanoemUnicodeStringFactoryDestroyByteArray(factory, bytes);
@@ -7689,7 +7690,7 @@ nanoemMutableModelSoftBodySaveToBuffer(nanoem_mutable_model_soft_body_t *soft_bo
             for (i = 0; i < num_anchors; i++) {
                 anchor = origin->anchors[i];
                 nanoemMutableBufferWriteInteger(buffer, anchor->rigid_body_index, rigid_body_index_size, status);
-                nanoemMutableBufferWriteInteger(buffer, anchor->vertex_index, rigid_body_index_size, status);
+                nanoemMutableBufferWriteInteger(buffer, anchor->vertex_index, vertex_index_size, status);
                 nanoemMutableBufferWriteByte(buffer, anchor->is_near_enabled, status);
             }
         }

@@ -896,8 +896,10 @@ nanoemModelParseLabelBlockPMD(nanoem_model_t *model, nanoem_buffer_t *buffer, na
     int bone_index, label_index;
     morph_label = nanoemModelLabelCreate(model, status);
     num_morph_labels = nanoemBufferReadByte(buffer, status);
+    /* base morph label (表示枠) is always special in PMD, even when the count is zero;
+       otherwise save/reload counts it as a bone category and shifts the English block. */
+    morph_label->is_special = nanoem_true;
     if (num_morph_labels > 0) {
-        morph_label->is_special = nanoem_true;
         morph_label->items = label_items = (nanoem_model_label_item_t **) nanoem_calloc(num_morph_labels, sizeof(*label_item), status);
         if (nanoem_is_not_null(morph_label->items)) {
             morph_label->num_items = num_morph_labels;
@@ -4776,7 +4778,7 @@ nanoemModelSoftBodyAnchorGetVertexObject(const nanoem_model_soft_body_anchor_t *
     if (nanoem_is_not_null(anchor)) {
         parent_soft_body = nanoemModelSoftBodyAnchorGetParentSoftBody(anchor);
         parent_model = nanoemModelSoftBodyGetParentModel(parent_soft_body);
-        vertex = nanoemModelGetOneVertexObject(parent_model, anchor->rigid_body_index);
+        vertex = nanoemModelGetOneVertexObject(parent_model, anchor->vertex_index);
     }
     return vertex;
 }
