@@ -3674,7 +3674,7 @@ ParserContext::createBuiltInVertexShaderOutputAssignmentNode(const TFunction *fu
     TType newOutputType;
     newOutputType.shallowCopy(outputCallNode->getType());
     newOutputType.getQualifier().makeTemporary();
-    TString *outputName = NewPoolTString("vs_output_t");
+    TString *outputName = newOutputType.isStruct() ? newAnonymousVariableString() : NewPoolTString("vs_output_t");
     TIntermNode *initializerNode = m_context->declareVariable(TSourceLoc(), *outputName, newOutputType, outputCallNode);
     bodyNode = m_intermediate.growAggregate(bodyNode, initializerNode);
     TIntermNode *assignmentNode = m_context->handleVariable(TSourceLoc(), outputName);
